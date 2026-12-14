@@ -1,3 +1,8 @@
+<p align="right">
+  <a href="README.md"><img src="assets/language-en-active.svg" alt="English" height="28"></a>
+  <a href="README.zh-CN.md"><img src="assets/language-zh.svg" alt="简体中文" height="28"></a>
+</p>
+
 # Semester Desk
 
 A one-page dashboard for college students that pulls every deadline, quiz and exam from your course sites into one place — and keeps a notes-style to-do list next to it.
@@ -5,8 +10,6 @@ A one-page dashboard for college students that pulls every deadline, quiz and ex
 Built as a [Claude](https://claude.ai) artifact: the page runs inside Claude, reads your Gmail / Notion through Claude's connectors, and a Claude scheduled task syncs your course sites once a day.
 
 ![Semester Desk with sample data](docs/screenshot.png)
-
-[中文说明在下面](#中文说明)
 
 ## Features
 
@@ -68,29 +71,3 @@ You need a Claude plan with artifacts, connectors and scheduled tasks, and the C
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
----
-
-## 中文说明
-
-**Semester Desk** 把 Brightspace、Gradescope、PrairieLearn 和 syllabus 里的作业、quiz、考试汇总到一页，旁边还有一个像备忘录一样的 To-do。它是一个 Claude 看板：页面在 Claude 里打开，通过 Claude 的连接读 Gmail 和 Notion，每天由一个 Claude 定时任务同步课程网站。
-
-**主要功能**
-
-- 所有 ddl 一个列表，多平台重复的会自动合并
-- 未来 14 天色条，一眼看出哪天最忙
-- 显示交没交、出分没有，3 天内截止标红、7 天内标橙
-- 每条任务下可以加复习 todo，灰字建议只来自平台上真实存在的材料
-- To-do：左边 List 随写随删，拖进右边 Today（⌘ 点选可多行一起拖），打勾后按日期收进「已完成」
-- 折叠的未读邮件
-- 每天自动同步一次，也可以点 Sync now；网站没显示已交时，会用邮件里的提交回执补上
-
-**搭建步骤**
-
-1. 改 `index.html` 里 `<script>` 开头的 `CONFIG`：学期名、第一周周一、你的课程代码（前 4 门有颜色）、Notion 页面 id（可选）
-2. 让 Claude 把 `index.html` 发布成看板，权限按上面英文部分的 JSON 设置，并在 Claude 里连上 Gmail（和 Notion）
-3. 在 Claude 桌面 app 的内置浏览器里登录一次各个课程网站（同步不会帮你输密码，退出登录了会提示 sign-in needed）
-4. 按 `sync/sync-task-prompt.md` 建一个每天运行的定时任务，把任务 id 填进 `CONFIG.syncTaskId`，重新发布
-5. 第一次同步前，页面显示的是标注了 sample 的示例数据
-
-**使用须知**：仅供个人、只读使用；脚本只读取你登录后本来就能看到的页面，不提交、不修改、不处理密码。使用前请确认学校 IT 政策和各平台条款。同步数据存在你自己账号下看板的私有数据库里，不要把导出的数据传到仓库。截止日期请以原网站为准。与 Anthropic、D2L/Brightspace、Gradescope、PrairieLearn 均无关联。
